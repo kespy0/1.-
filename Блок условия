@@ -1,0 +1,165 @@
+csharp
+using System;
+
+class Program
+// Задание 1: Проверка, что только одно число четное
+    static bool IsExactlyOneEven(int a, int b, int c)
+    {
+        int evenCount = 0;
+        if (a % 2 == 0) evenCount++;
+        if (b % 2 == 0) evenCount++;
+        if (c % 2 == 0) evenCount++;
+        
+        return evenCount == 1;
+    }
+    
+    // Задание 2: Максимум из трех чисел
+    static int GetMaxOfThree(int a, int b, int c)
+    {
+        int max = a;
+        if (b > max) max = b;
+        if (c > max) max = c;
+        return max;
+        
+        // Альтернатива: return Math.Max(Math.Max(a, b), c);
+    }
+    
+    // Задание 3: Сортировка трех чисел по возрастанию
+    static void PrintSorted(int a, int b, int c)
+    {
+        // Простая сортировка тремя сравнениями
+        if (a > b)
+        {
+            int temp = a;
+            a = b;
+            b = temp;
+        }
+        if (b > c)
+        {
+            int temp = b;
+            b = c;
+            c = temp;
+        }
+        if (a > b)
+        {
+            int temp = a;
+            a = b;
+            b = temp;
+        }
+        
+        Console.WriteLine($"{a} {b} {c}");
+    }
+    
+    // Задание 4: Проверка хода коня
+    static bool CanKnightCapture(string knightPos, string targetPos)
+    {
+        // Конвертируем буквенно-цифровую нотацию в координаты (1-8)
+        int knightX = knightPos[0] - 'a' + 1;
+        int knightY = knightPos[1] - '0';
+        int targetX = targetPos[0] - 'a' + 1;
+        int targetY = targetPos[1] - '0';
+        
+        // Конь ходит буквой "Г": разница 2 по одной оси и 1 по другой
+        int dx = Math.Abs(knightX - targetX);
+        int dy = Math.Abs(knightY - targetY);
+        
+        return (dx == 1 && dy == 2) || (dx == 2 && dy == 1);
+    }
+    
+    // Задание 5: Проверка хода ферзя
+    static bool CanQueenCapture(string queenPos, string targetPos)
+    {
+        int queenX = queenPos[0] - 'a' + 1;
+        int queenY = queenPos[1] - '0';
+        int targetX = targetPos[0] - 'a' + 1;
+        int targetY = targetPos[1] - '0';
+        
+        // Ферзь ходит по горизонтали, вертикали или диагонали
+        // По горизонтали или вертикали
+        if (queenX == targetX || queenY == targetY) return true;
+        
+        // По диагонали (разность координат по X и Y одинакова)
+        if (Math.Abs(queenX - targetX) == Math.Abs(queenY - targetY)) return true;
+        
+        return false;
+    }
+    
+    // Задание 6: Проверка корректности даты
+    static bool IsValidDate(int day, int month, int year)
+    {
+        // Проверка границ месяца и года
+        if (year < 1 || month < 1 || month > 12 || day < 1) 
+            return false;
+        
+        // Проверка високосного года
+        bool isLeapYear = (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
+        
+        // Количество дней в месяцах
+        int[] daysInMonth = {31, isLeapYear ? 29 : 28, 31, 30, 31, 30, 
+                            31, 31, 30, 31, 30, 31};
+        
+        return day <= daysInMonth[month - 1];
+    }
+    
+    // Задание 7: Получение даты следующего дня
+    static void PrintNextDate(int day, int month, int year)
+    {
+        // Проверяем корректность введенной даты
+        if (!IsValidDate(day, month, year))
+        {
+            Console.WriteLine("Некорректная дата!");
+            return;
+        }
+        
+        // Определяем високосный год
+        bool isLeapYear = (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
+        
+        // Количество дней в месяцах
+        int[] daysInMonth = {31, isLeapYear ? 29 : 28, 31, 30, 31, 30, 
+                            31, 31, 30, 31, 30, 31};
+        
+        // Вычисляем следующую дату
+        day++;
+        if (day > daysInMonth[month - 1])
+        {
+            day = 1;
+            month++;
+            if (month > 12)
+            {
+                month = 1;
+                year++;
+            }
+        }
+        
+        Console.WriteLine($"{day:D2}.{month:D2}.{year}");
+    }
+    
+    // Задание 8: Правильное склонение слова "рубль"
+    static string GetRubleWord(int amount)
+    {
+        // Проверка диапазона
+        if (amount < 1 || amount > 999)
+        {
+            return "Число должно быть от 1 до 999";
+        }
+        
+        // Исключения для 11, 12, 13, 14
+        if (amount % 100 >= 11 && amount % 100 <= 14)
+        {
+            return $"{amount} рублей";
+        }
+        
+        // Определяем по последней цифре
+        switch (amount % 10)
+        {
+            case 1:
+                return $"{amount} рубль";
+            case 2:
+            case 3:
+            case 4:
+                return $"{amount} рубля";
+            default:
+                return $"{amount} рублей";
+        }
+    }
+}
